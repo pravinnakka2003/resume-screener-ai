@@ -1,0 +1,28 @@
+Charlie Davis
+charlie.davis@mlmail.org
++1 650 555 1204
+https://github.com/charlie-davis-ml
+
+SUMMARY
+Data Scientist and Machine Learning Engineer with 2.5 years of industry experience. Expertise in predictive modeling, NLP pipelines, and neural network development using PyTorch and Scikit-Learn.
+
+WORK HISTORY
+Machine Learning Engineer | Apex AI Corp
+March 2024 – Present (total experience: 2.5 years)
+- Designed NLP text parsing features using SpaCy and transformers.
+- Fine-tuned Deep Learning models using PyTorch and TensorFlow.
+- Deployed ML pipelines in Docker containers on GCP.
+- Collaborated with engineering teams to scale predictive inference models.
+
+Data Analyst | DataMetric Insights
+October 2022 – March 2024
+- Built interactive dashboards in Tableau and Power BI.
+- Cleaned and prepared large datasets using Python, Pandas, and NumPy.
+- Executed SQL database queries for executive business analysis reports.
+
+EDUCATION
+Master of Science in Data Science | UC Berkeley (2022)
+Bachelor of Science in Mathematics | UCLA (2020)
+
+CORE TECH SKILLS
+Python, Machine Learning, Deep Learning, NLP, PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy, SQL, Docker, GCP, Git, NLTK

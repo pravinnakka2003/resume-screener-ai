@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Document Parser & Resume Screener</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dark-theme">
+    <!-- App Container -->
+    <div class="app-layout">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <circle cx="10" cy="13" r="2"></circle>
+                    <path d="m12 15 4 4"></path>
+                </svg>
+                <div class="logo-text">
+                    <h1>AeroScreen <span class="accent-text">AI</span></h1>
+                    <p class="subtitle">Smart Document Parser & Recruiter Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="api-status-badge offline" id="apiStatusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-label" id="apiStatusLabel">Checking API Status</span>
+                </div>
+                <div class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            <!-- Sidebar: Job Descriptions Config -->
+            <section class="sidebar-card card" aria-label="Job Description Settings">
+                <div class="card-header">
+                    <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    <h2>Job Requirements</h2>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Saved JDs Selector -->
+                    <div class="form-group">
+                        <label for="jdSelector">Select Saved Role</label>
+                        <select id="jdSelector" class="form-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="divider"><span>or configure custom role</span></div>
+
+                    <!-- Role Configuration Form -->
+                    <form id="jdForm">
+                        <div class="form-group">
+                            <label for="jdTitle">Role Title</label>
+                            <input type="text" id="jdTitle" class="form-input" placeholder="e.g. Senior Frontend Engineer" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jdExperience">Minimum Experience (Years)</label>
+                            <div class="slider-container">
+                                <input type="range" id="jdExperience" class="form-range" min="0" max="15" step="0.5" value="3">
+                                <span class="range-bubble" id="jdExperienceVal">3 Years</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jdSkills">Required Skills (Comma separated)</label>
+                            <input type="text" id="jdSkills" class="form-input" placeholder="e.g. React, JavaScript, Git, AWS" required>
+                            <p class="field-help">These skills are explicitly checked against parsed resumes.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jdDescription">Full Job Description</label>
+                            <textarea id="jdDescription" class="form-textarea" placeholder="Paste full JD text here. This text is used for advanced semantic semantic matching and SWOT context." required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-full" id="saveJdBtn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                                Save Role Requirements
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Dashboard Main Panel -->
+            <section class="dashboard-panel" aria-label="Resume Parsing Dashboard">
+                <!-- KPIs Summary cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card card">
+                        <div class="kpi-icon-bg violet">
+                            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <div class="kpi-details">
+                            <span class="kpi-label">Total Screened</span>
+                            <span class="kpi-value" id="kpiTotal">0</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card card">
+                        <div class="kpi-icon-bg indigo">
+                            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="kpi-details">
+                            <span class="kpi-label">Average Fit Score</span>
+                            <span class="kpi-value" id="kpiAvgScore">0%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card card">
+                        <div class="kpi-icon-bg emerald">
+                            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <div class="kpi-details">
+                            <span class="kpi-label">High Matches (≥75%)</span>
+                            <span class="kpi-value" id="kpiHighMatches">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch File Upload Area -->
+                <div class="upload-zone card" id="uploadZone">
+                    <input type="file" id="fileInput" class="file-input-hidden" accept=".pdf,.docx,.txt" multiple>
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Upload Candidate Resumes</h3>
+                    <p class="upload-meta">Drag & drop multiple PDF, DOCX or TXT files here or <span class="highlight-click" id="browseBtn">browse files</span></p>
+                    <p class="upload-subtext">Upload size limit 10MB per file.</p>
+
+                    <!-- Real-time processing logs inside uploader -->
+                    <div class="upload-queue hidden" id="uploadQueue">
+                        <div class="queue-header">
+                            <span>Processing Uploads</span>
+                            <span class="queue-counter" id="queueCounter">0/0 Files</span>
+                        </div>
+                        <div class="queue-list" id="queueList">
+                            <!-- Items added dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidates Results Grid/Table -->
+                <div class="results-container card">
+                    <div class="results-header">
+                        <h2>Screened Candidates</h2>
+                        <div class="results-controls">
+                            <!-- Compare trigger -->
+                            <button class="btn btn-secondary hidden" id="bulkCompareBtn">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 2v20"></path>
+                                    <path d="M21 3L14 10"></path><path d="m3 3 7 7"></path>
+                                    <path d="M14 14l7 7"></path><path d="m10 14-7 7"></path>
+                                </svg>
+                                Compare Selected (<span id="compareCount">0</span>)
+                            </button>
+                            <!-- Filter threshold -->
+                            <div class="filter-group">
+                                <label for="scoreFilter">Min Score:</label>
+                                <select id="scoreFilter" class="form-select select-sm">
+                                    <option value="0">All Scores</option>
+                                    <option value="50">≥ 50% Match</option>
+                                    <option value="75">≥ 75% Match</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidates List Wrapper -->
+                    <div class="table-responsive">
+                        <table class="candidates-table" id="candidatesTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;"><input type="checkbox" id="selectAllCheckbox"></th>
+                                    <th>Candidate Name</th>
+                                    <th>Experience</th>
+                                    <th>Top Extracted Skills</th>
+                                    <th>Overall Match</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidatesList">
+                                <!-- Populated dynamically -->
+                                <tr class="empty-state-row">
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                                            </svg>
+                                            <p class="empty-title">No Resumes Scanned Yet</p>
+                                            <p class="empty-sub">Choose a job requirement configuration on the left and upload PDF/DOCX resumes to begin.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Candidate Detailed Sliding Drawer -->
+    <div class="drawer-overlay hidden" id="drawerOverlay">
+        <aside class="drawer card" id="candidateDrawer" aria-label="Candidate Profile Screen Details">
+            <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <!-- Drawer Header -->
+            <div class="drawer-header-info">
+                <div class="drawer-meta-top">
+                    <h2 id="drawName">Candidate Name</h2>
+                    <div class="score-badge-large" id="drawOverallBadge">95%</div>
+                </div>
+                <!-- Contact badges -->
+                <div class="contact-badges-list" id="drawContacts">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Drawer Tabs -->
+            <div class="drawer-tabs">
+                <button class="tab-btn active" data-tab="tabScore">Score Profile</button>
+                <button class="tab-btn" data-tab="tabSkills">Skills Mapping</button>
+                <button class="tab-btn" data-tab="tabAi">AI Interview Screen</button>
+            </div>
+
+            <!-- Drawer Body -->
+            <div class="drawer-body-content">
+                <!-- Tab: Score Profile -->
+                <div class="tab-pane active" id="tabScore">
+                    <div class="score-cards-grid">
+                        <div class="sub-score-card">
+                            <span class="sub-score-label">Required Skills Score</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="barSkills" style="width: 0%"></div>
+                            </div>
+                            <span class="sub-score-val" id="valSkills">0%</span>
+                        </div>
+                        <div class="sub-score-card">
+                            <span class="sub-score-label">Experience Fit Score</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="barExp" style="width: 0%"></div>
+                            </div>
+                            <span class="sub-score-val" id="valExp">0%</span>
+                        </div>
+                        <div class="sub-score-card">
+                            <span class="sub-score-label">Semantic similarity</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="barSemantic" style="width: 0%"></div>
+                            </div>
+                            <span class="sub-score-val" id="valSemantic">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Experience Snippets & Education details -->
+                    <div class="info-section">
+                        <h3>Parsed Education Credentials</h3>
+                        <ul class="bullet-list" id="drawEducationList">
+                            <!-- Dynamic -->
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Parsed Work History Clues</h3>
+                        <ul class="bullet-list" id="drawExperienceSnippets">
+                            <!-- Dynamic -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tab: Skills Mapping -->
+                <div class="tab-pane" id="tabSkills">
+                    <div class="skills-mapping-container">
+                        <div class="skills-column">
+                            <h4 class="skills-col-title text-success">
+                                <svg class="col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                Matched Required Skills
+                            </h4>
+                            <div class="skills-pill-cloud" id="drawSkillsMatched">
+                                <!-- Dynamic pills -->
+                            </div>
+                        </div>
+
+                        <div class="skills-column">
+                            <h4 class="skills-col-title text-danger">
+                                <svg class="col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                                Missing Required Skills
+                            </h4>
+                            <div class="skills-pill-cloud" id="drawSkillsMissing">
+                                <!-- Dynamic pills -->
+                            </div>
+                        </div>
+
+                        <div class="skills-column col-full">
+                            <h4 class="skills-col-title text-primary">
+                                <svg class="col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                Additional Parsed Skills
+                            </h4>
+                            <div class="skills-pill-cloud" id="drawSkillsAdditional">
+                                <!-- Dynamic pills -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: AI Interview Screen -->
+                <div class="tab-pane" id="tabAi">
+                    <div class="ai-summary-block">
+                        <h4>Executive summary</h4>
+                        <p id="drawAiSummary">Generating executive report...</p>
+                    </div>
+
+                    <div class="swot-layout">
+                        <div class="swot-card strength">
+                            <h5>Key Strengths</h5>
+                            <ul class="swot-list" id="drawAiStrengths">
+                                <!-- Dynamic list -->
+                            </ul>
+                        </div>
+                        <div class="swot-card gap">
+                            <h5>Identified Gaps</h5>
+                            <ul class="swot-list" id="drawAiGaps">
+                                <!-- Dynamic list -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="interview-questions-section">
+                        <h4>Custom Interview Questions</h4>
+                        <div class="questions-list" id="drawAiQuestions">
+                            <!-- Dynamic list of questions -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Candidate Comparison Dialog -->
+    <div class="modal-overlay hidden" id="compareOverlay">
+        <div class="compare-modal card" id="compareModal">
+            <div class="compare-modal-header">
+                <h2>Candidate Comparison matrix</h2>
+                <button class="modal-close-btn" id="compareCloseBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="compare-modal-body">
+                <div class="table-responsive">
+                    <table class="compare-table" id="compareTable">
+                        <thead>
+                            <tr id="compareHeaderRow">
+                                <th>Criteria</th>
+                                <!-- Dynamic columns -->
+                            </tr>
+                        </thead>
+                        <tbody id="compareBody">
+                            <!-- Dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Application Controller -->
+    <script src="/js/app.js"></script>
+</body>
+</html>

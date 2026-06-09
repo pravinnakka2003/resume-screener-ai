@@ -1,0 +1,30 @@
+Alice Smith
+Email: alice.smith@email.com
+Phone: +1-555-014-9988
+GitHub: https://github.com/alicesmith-dev
+LinkedIn: https://linkedin.com/in/alice-smith-backend
+Website: https://alicecodes.dev
+
+SUMMARY
+Passionate Senior Backend Engineer with 6+ years of experience building high-performance APIs and microservices. Specialist in Python backend ecosystems, cloud architecture, and database optimization.
+
+EXPERIENCE
+Lead Backend Developer | TechFlow Solutions
+June 2021 – Present
+- Designed and built FastAPI backend pipelines handling 5M daily requests.
+- Implemented microservice orchestration using Docker and Kubernetes.
+- Optimized PostgreSQL database queries, reducing latency by 40%.
+- Led a team of 4 junior developers and established CI/CD protocols.
+
+Python Software Engineer | CloudStack Systems
+August 2018 – June 2021
+- Created RESTful services using Django and Flask for enterprise users.
+- Maintained source control systems using Git and GitHub.
+- Configured cloud integrations on AWS (EC2, S3, RDS).
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Washington, Seattle (2014 – 2018)
+
+SKILLS
+Python, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, Kubernetes, AWS, Git, CI/CD, Agile, Redis
